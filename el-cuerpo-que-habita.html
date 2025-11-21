@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>El Cuerpo que Habita - David Josué</title>
+
+<!-- ESTILOS CSS - FIXED FOR MOBILE/IPHONE -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@200;300;400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* Variables */
+:root {
+    --ink: #1a1a1a;
+    --soft-ink: #3a3a3a;
+    --paper: #fcfbf7;
+    --whisper: #888580;
+    --gold: #b09a78;
+    --deep-gold: #8c7652;
+    --light-gold: rgba(176, 154, 120, 0.12);
+}
+
+.cuerpo-habita-wrapper * { box-sizing: border-box; }
+
+body {
+    background-color: var(--paper) !important;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    margin: 0;
+    /* Fix for iOS overflow issues */
+    -webkit-overflow-scrolling: touch;
+}
+
+::selection { background: var(--gold); color: var(--paper); }
+html {
+    scroll-behavior: smooth;
+    /* Prevent iOS bounce effect that can cause display issues */
+    overscroll-behavior: none;
+}
+
+/* Textura - Made less problematic for mobile */
+.texture-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.05;
+    z-index: 5;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    /* Important: prevent this from blocking content on mobile */
+    will-change: auto;
+}
+
+/* HERO - DESKTOP ONLY sticky behavior */
+.hero {
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height - better iOS support */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--paper);
+    overflow: visible; /* Changed from hidden - critical for iOS */
+    width: 100%;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    width: 50vw;
+    height: 50vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(176, 154, 120, 0.06) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: blur(80px);
+    pointer-events: none;
+}
+
+.title-container {
+    text-align: center;
+    z-index: 2;
+    position: relative;
+    max-width: 900px;
+}
+
+h1.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 8vw, 7rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-top: 0;
+}
+
+.subtitle-hero {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: var(--deep-gold);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: block;
+}
+
+.manifesto-intro {
+    font-family: 'Crimson Text', serif;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-style: italic;
+    color: var(--soft-ink);
+    opacity: 0.8;
+}
+
+.scroll-line {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    height: 100px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    opacity: 0.5;
+}
+
+/* CONTAINER */
+.main-content-container {
+    position: relative;
+    z-index: 2;
+    background: var(--paper);
+    min-height: 100vh;
+    padding-top: 10vh;
+    padding-bottom: 10vh;
+    box-shadow: 0 -50px 100px -20px var(--paper);
+    width: 100%;
+}
+
+.editorial-column {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* SECTIONS */
+.content-section {
+    margin-bottom: 10rem;
+}
+
+h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 3rem;
+    text-align: center;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+}
+
+h2.section-title::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+    margin: 2rem auto 0;
+    opacity: 0.4;
+}
+
+h3.card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    color: var(--ink);
+}
+
+.cuerpo-habita-wrapper p {
+    margin-bottom: 2rem;
+    font-size: 1.15rem;
+    color: var(--soft-ink);
+    line-height: 1.9;
+    text-align: left;
+}
+
+.cuerpo-habita-wrapper p.center-text {
+    text-align: center;
+}
+
+.lead {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--ink);
+    margin-bottom: 4rem;
+}
+
+.quote-box {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.7rem;
+    font-style: italic;
+    text-align: center;
+    padding: 3rem 0;
+    margin: 5rem 0;
+    color: var(--ink);
+    border-top: 1px solid rgba(176, 154, 120, 0.2);
+    border-bottom: 1px solid rgba(176, 154, 120, 0.2);
+}
+
+.wide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 4rem;
+    margin-top: 4rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.card h4 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+}
+
+.card p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    margin: 0;
+    text-align: center;
+}
+
+/* IMÁGENES */
+.editorial-image-container {
+    margin: 8rem -3rem;
+    position: relative;
+}
+
+.editorial-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(100%) sepia(15%) contrast(0.95) brightness(0.95);
+    transition: filter 0.8s ease;
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
+}
+
+.editorial-image:hover {
+    filter: grayscale(0%) sepia(0%) contrast(1) brightness(1);
+}
+
+.image-caption {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    color: var(--whisper);
+    text-align: center;
+    margin-top: 1rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.artist-portrait {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    display: block;
+    margin: 0 auto 2rem;
+    filter: grayscale(100%) contrast(1.1);
+    box-shadow: 0 15px 30px -10px rgba(0,0,0,0.15);
+}
+
+/* FORM */
+.minimal-form {
+    margin-top: 4rem;
+}
+
+label.main-label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--whisper);
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="tel"],
+input[type="email"],
+textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding: 0.8rem 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.3s;
+    border-radius: 0;
+    /* Fix iOS input zoom */
+    font-size: 16px;
+}
+
+input:focus,
+textarea:focus {
+    border-bottom-color: var(--gold);
+    outline: none;
+}
+
+::placeholder {
+    color: rgba(136, 133, 128, 0.4);
+    font-style: italic;
+    font-size: 1rem;
+}
+
+.checkbox-group {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.artistic-checkbox {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    transition: opacity 0.3s;
+}
+
+.artistic-checkbox:hover {
+    opacity: 0.7;
+}
+
+.artistic-checkbox input {
+    display: none;
+}
+
+.checkmark {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--whisper);
+    margin-right: 15px;
+    display: inline-block;
+    position: relative;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.artistic-checkbox input:checked + .checkmark {
+    background-color: var(--gold);
+    border-color: var(--gold);
+}
+
+.checkbox-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    color: var(--soft-ink);
+}
+
+.file-upload-container {
+    margin-top: 3rem;
+    border: 1px dashed rgba(176, 154, 120, 0.4);
+    padding: 2rem;
+    text-align: center;
+    transition: border-color 0.3s;
+}
+
+.file-upload-container:hover {
+    border-color: var(--gold);
+}
+
+.file-warning {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    color: var(--deep-gold);
+    margin-top: 0.5rem;
+    display: block;
+    letter-spacing: 0.05em;
+}
+
+input[type="file"] {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: var(--whisper);
+    margin-top: 1rem;
+}
+
+.submit-btn {
+    display: block;
+    margin: 5rem auto 0;
+    background: transparent;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    padding: 1.2rem 4rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    /* Better touch target */
+    min-height: 48px;
+}
+
+.submit-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.final-closing {
+    text-align: center;
+    margin: 10rem auto 5rem;
+}
+
+.final-closing p {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+}
+
+.custom-footer {
+    text-align: center;
+    padding: 4rem 0;
+    font-size: 0.7rem;
+    color: var(--whisper);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--paper);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.7s ease;
+}
+
+.loading-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+/* ================== MOBILE FIXES - CRITICAL FOR IPHONE ================== */
+@media (max-width: 768px) {
+    /* CRITICAL FIX: Remove sticky positioning and overflow hidden on mobile */
+    .hero {
+        position: relative !important; /* Override sticky - causes iOS issues */
+        min-height: auto; /* Let content determine height */
+        height: auto;
+        padding: 15vh 2rem 8vh 2rem; /* Good visual spacing */
+        overflow: visible !important; /* Critical for iOS */
+        /* Fallback for iOS Safari viewport issues */
+        min-height: 80vh;
+        min-height: 80dvh;
+        min-height: -webkit-fill-available;
+    }
+
+    /* Disable the glow effect on mobile to prevent rendering issues */
+    .hero::after {
+        display: none;
+    }
+
+    .main-content-container {
+        position: relative;
+        z-index: 1; /* Same as hero since no overlap needed */
+        min-height: auto;
+        box-shadow: none; /* Remove the shadow trick - not needed without sticky */
+        padding-top: 0;
+        margin-top: 0;
+        background: var(--paper);
+    }
+
+    /* Ensure title is always visible */
+    .title-container {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    /* Hide scroll line on mobile */
+    .scroll-line {
+        display: none;
+    }
+
+    /* Hide texture on mobile - can cause iOS rendering issues */
+    .texture-overlay {
+        display: none;
+    }
+
+    h1.hero-title {
+        font-size: 2.5rem;
+    }
+
+    .subtitle-hero {
+        font-size: 0.7rem;
+        letter-spacing: 0.25em;
+    }
+
+    .manifesto-intro {
+        font-size: 1rem;
+    }
+
+    .editorial-column {
+        padding: 0 1.5rem;
+    }
+
+    .wide-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .editorial-image-container {
+        margin: 4rem 0;
+    }
+
+    .content-section {
+        margin-bottom: 6rem;
+    }
+
+    .quote-box {
+        font-size: 1.3rem;
+        padding: 2rem 0;
+        margin: 3rem 0;
+    }
+
+    .lead {
+        font-size: 1.2rem;
+        margin-bottom: 3rem;
+    }
+
+    /* Form grid fix for mobile */
+    .minimal-form div[style*="grid-template-columns: 1fr 1fr"] {
+        display: block !important;
+    }
+
+    /* Better touch targets */
+    .artistic-checkbox {
+        padding: 0.75rem 0;
+        min-height: 44px;
+    }
+
+    .final-closing {
+        margin: 6rem auto 3rem;
+    }
+
+    .final-closing p {
+        font-size: 1.2rem;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 375px) {
+    h1.hero-title {
+        font-size: 2rem;
+    }
+
+    .hero {
+        padding: 12vh 1.5rem 6vh 1.5rem;
+    }
+
+    .editorial-column {
+        padding: 0 1rem;
+    }
+}
+
+/* iOS Safari specific fixes */
+@supports (-webkit-touch-callout: none) {
+    .hero {
+        /* Use -webkit-fill-available for iOS Safari */
+        min-height: -webkit-fill-available;
+    }
+
+    .loading-screen {
+        height: -webkit-fill-available;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- CONTENIDO HTML -->
+<div class="cuerpo-habita-wrapper">
+
+    <div class="texture-overlay"></div>
+
+    <div class="loading-screen" id="loader">
+        <div class="loading-text">El Cuerpo que Habita</div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="title-container">
+            <h1 class="hero-title">El Cuerpo que Habita</h1>
+            <span class="subtitle-hero">Un manifiesto visual por David Josué</span>
+            <p class="manifesto-intro">Un archivo de piel, luz y presencia viva.</p>
+        </div>
+        <!-- Línea de scroll decorativa -->
+        <div class="scroll-line"></div>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="main-content-container">
+        <div class="editorial-column">
+
+            <section id="manifiesto" class="content-section">
+                <p class="lead">
+                    Este proyecto nace de una necesidad: entender dónde termina el cuerpo y dónde empieza la historia.
+                    Descifrar cómo la piel guarda recuerdos.
+                </p>
+                <p class="center-text">
+                    Cómo un gesto mínimo —un hombro que cae, una respiración que duda, una cicatriz que no pide permiso— revela más que cualquier pose.
+                </p>
+                <div class="quote-box">
+                    "No busca belleza performada. Busca verdad encarnada: esa que aparece cuando dejamos de sostener la versión 'correcta' de nosotros mismos."
+                </div>
+            </section>
+
+            <!-- FOTO 1 -->
+            <figure class="editorial-image-container">
+                <img src="https://davidjosue.com/wp-content/uploads/2025/11/0008-bichikoris.jpg.webp"
+                     alt="Detalle de piel y luz" class="editorial-image" loading="lazy">
+                <figcaption class="image-caption">La Textura de la Calma</figcaption>
+            </figure>
+
+            <section id="sobre-proyecto" class="content-section">
+                <h2 class="section-title">Sobre el Proyecto</h2>
+                <div class="wide-grid">
+                    <div class="card"><h4>Enfoque</h4><p>Cartografía sensorial del cuerpo que siente, recuerda y se nombra.</p></div>
+                    <div class="card"><h4>Estética</h4><p>Ensayo somático, minimalista, preciso. Silencio, luz y detalle.</p></div>
+                    <div class="card"><h4>Filosofía</h4><p>El cuerpo como texto; la piel como página; la luz como lector paciente.</p></div>
+                    <div class="card"><h4>Resultado</h4><p>Un archivo artístico que honra la diversidad anatómica, emocional y espiritual.</p></div>
+                </div>
+            </section>
+
+            <section id="invitacion" class="content-section">
+                <h2 class="section-title">Una Invitación Abierta</h2>
+                <p class="lead">Buscamos cuerpos reales.</p>
+                <p class="center-text">Cuerpos que han cambiado, sobrevivido, amado, cargado, perdido, envejecido, sanado, resistido.</p>
+                <div class="quote-box">"Si tienes un cuerpo, tienes una historia que merece ser vista."</div>
+            </section>
+
+            <!-- FOTO 2 -->
+            <figure class="editorial-image-container">
+                <img src="https://davidjosue.com/wp-content/uploads/2025/11/0009-bichikoris.jpg.webp"
+                     alt="Retrato somático" class="editorial-image" loading="lazy">
+                <figcaption class="image-caption">Claridad Inesperada</figcaption>
+            </figure>
+
+            <section id="experiencia" class="content-section">
+                <div class="wide-grid">
+                    <div class="card">
+                        <h3 class="card-title">Lo que buscamos</h3>
+                        <p>No necesitas experiencia. Solo presencia. Solo el deseo honesto de explorar cómo habitas tu propia piel.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="card-title">¿Por qué participar?</h3>
+                        <p>Porque ser visto sin filtros es un acto de libertad. Porque mostrarte no es exhibirte: es reconocerte.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOTO 3 -->
+            <figure class="editorial-image-container">
+                <img src="https://davidjosue.com/wp-content/uploads/2025/11/0023-bichikoris.jpg"
+                     alt="Exploración visual" class="editorial-image" loading="lazy">
+                <figcaption class="image-caption">Resonancia</figcaption>
+            </figure>
+
+            <section id="artista" class="content-section">
+                <img src="https://davidjosue.com/wp-content/uploads/2018/04/bearded-man-glasses-bw-portrait.jpg"
+                     alt="David Josué Autorretrato" class="artist-portrait" loading="lazy">
+
+                <h2 class="section-title">David Josué</h2>
+                <p class="center-text" style="font-style: italic;">Fotógrafo y artista visual.</p>
+                <p class="center-text">"Uso la cámara como instrumento de honestidad, no de poder."</p>
+            </section>
+
+            <section id="aplicar" class="content-section">
+                <h2 class="section-title">Aplicar al Archivo</h2>
+                <p class="center-text" style="margin-bottom: 3rem;">
+                    Si tu piel ha cargado historias que ya no caben solo por dentro, comparte tu verdad.
+                </p>
+
+                <form action="https://formsubmit.co/dj@davidjosue.com" method="POST" enctype="multipart/form-data" class="minimal-form">
+
+                    <input type="hidden" name="_subject" value="Nueva Aplicación: El Cuerpo que Habita">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://davidjosue.com/thankyou_cuerpo/">
+
+                    <label class="main-label" for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" name="nombre" required>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div>
+                            <label class="main-label" for="edad">Edad</label>
+                            <input type="number" id="edad" name="edad" required>
+                        </div>
+                        <div>
+                            <label class="main-label" for="ciudad">Ciudad</label>
+                            <input type="text" id="ciudad" name="ciudad" required>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div>
+                            <label class="main-label" for="celular">Celular / WhatsApp</label>
+                            <input type="tel" id="celular" name="celular" required>
+                        </div>
+                        <div>
+                            <label class="main-label" for="email">Correo Electrónico</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div>
+                            <label class="main-label" for="instagram">Instagram</label>
+                            <input type="text" id="instagram" name="instagram" placeholder="@usuario">
+                        </div>
+                        <div>
+                            <label class="main-label" for="tiktok">TikTok (Opcional)</label>
+                            <input type="text" id="tiktok" name="tiktok" placeholder="@usuario">
+                        </div>
+                    </div>
+
+                    <label class="main-label" style="margin-top: 3rem;">Umbrales de Comodidad</label>
+                    <div class="checkbox-group">
+                        <label class="artistic-checkbox">
+                            <input type="checkbox" name="comodidad[]" value="Implícita">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Sugerencia o desnudez implícita</span>
+                        </label>
+                        <label class="artistic-checkbox">
+                            <input type="checkbox" name="comodidad[]" value="Espalda">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Espalda y silueta posterior</span>
+                        </label>
+                        <label class="artistic-checkbox">
+                            <input type="checkbox" name="comodidad[]" value="Frontal">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Desnudo frontal artístico</span>
+                        </label>
+                        <label class="artistic-checkbox">
+                            <input type="checkbox" name="comodidad[]" value="Total">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Apertura total a la exploración</span>
+                        </label>
+                    </div>
+
+                    <label class="main-label" for="historia">¿Por qué este proyecto te toca?</label>
+                    <textarea id="historia" name="historia" rows="4" required></textarea>
+
+                    <div class="file-upload-container">
+                        <label class="main-label" style="margin-top: 0;">Retrato de Referencia</label>
+                        <span class="file-warning">Por favor, adjunta una fotografía actual <strong>con ropa</strong>.<br>Máximo 10MB.</span>
+                        <input type="file" name="attachment" accept="image/png, image/jpeg, image/jpg">
+                    </div>
+
+                    <label class="artistic-checkbox" style="margin-top: 3rem;">
+                        <input type="checkbox" required name="mayor_edad">
+                        <span class="checkmark"></span>
+                        <span class="checkbox-text" style="font-size: 0.9rem;">Soy mayor de 18 años y entiendo que la participación es voluntaria.</span>
+                    </label>
+
+                    <button type="submit" class="submit-btn">Enviar Solicitud</button>
+                </form>
+            </section>
+
+            <div class="final-closing">
+                <p>Si aparece el miedo, tráelo.</p>
+                <p>Si aparece la duda, escúchala.</p>
+                <p style="color: var(--ink); margin-top: 2rem;">Y si algo dentro de ti dijo "esto es para mí"...</p>
+                <p style="color: var(--ink);">entonces ya empezaste a habitarte.</p>
+            </div>
+
+            <div class="custom-footer"><p>El Cuerpo que Habita &copy; 2025 &bull; David Josué</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT - FIXED FOR MOBILE -->
+<script>
+window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    if (!loader) return;
+    setTimeout(() => {
+        loader.style.opacity = '0';
+        setTimeout(() => {
+            loader.style.display = 'none';
+        }, 700);
+    }, 1000);
+});
+
+// Parallax suave del título - ONLY on desktop
+// Check if device is mobile/touch device
+const isMobile = window.matchMedia('(max-width: 768px)').matches ||
+                 ('ontouchstart' in window) ||
+                 (navigator.maxTouchPoints > 0);
+
+if (!isMobile) {
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset || document.documentElement.scrollTop || 0;
+        const title = document.querySelector('.title-container');
+        const scrollLine = document.querySelector('.scroll-line');
+        if (!title) return;
+
+        const opacity = Math.max(0, 1 - scrolled / 500);
+        title.style.opacity = opacity;
+        title.style.transform = `translateY(${scrolled * 0.2}px)`;
+
+        if (scrollLine) {
+            scrollLine.style.opacity = Math.max(0, 0.5 - scrolled / 300);
+        }
+    });
+}
+</script>
+
+</body>
+</html>
